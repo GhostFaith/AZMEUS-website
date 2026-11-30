@@ -1,62 +1,62 @@
-# AZMEUS — Website Oficial
+# AZMEUS — Official Website
 
 [![Desktop App Release](https://img.shields.io/badge/Desktop%20Release-AZMEUS.exe-green.svg)](https://github.com/GhostFaith/AZMEUS/releases/tag/v1.0.0-alpha)
 [![Live Site](https://img.shields.io/badge/Live%20Site-Online-blue.svg)](https://azmeus.vercel.app/)
 
-Website oficial de apresentação do **AZMEUS** (Dark Gaming Vault & Universal Desktop Launcher), concebido para organização unificada de bibliotecas locais de jogos, suporte a recompilações estáticas de consolas e modo Big Picture a 60 FPS com comando.
+Official presentation website for **AZMEUS** (Dark Gaming Vault & Universal Desktop Launcher), designed for unified organization of local game libraries, static console recompilation support, and 60 FPS Big Picture mode with controller support.
 
 ---
 
-## 📥 Downloads Oficiais do Release (v1.0.0-alpha)
+## 📥 Official Release Downloads (v1.0.0-alpha)
 
-O executável desktop `AZMEUS.exe` (~24.4 MB) encontra-se disponível para download direto através dos canais de release oficiais:
+The desktop executable `AZMEUS.exe` (~24.4 MB) is available for direct download through the official release channels:
 
-- **Download Direto**: [`AZMEUS.exe` (GitHub Release)](https://github.com/GhostFaith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe)
-- **Página Online**: [https://azmeus.vercel.app/](https://azmeus.vercel.app/)
-
----
-
-## 🛡️ Aviso Legal & Conformidade
-
-O **AZMEUS** é estritamente uma aplicação de interface do utilizador (*frontend/client-side*) e gestor de ficheiros locais. 
-
-- **Sem Hospedagem**: O software NÃO hospeda, NÃO armazena, NÃO espelha, NÃO distribui e NÃO disponibiliza quaisquer ficheiros de jogos, cópias de segurança, imagens ISO, ROMs ou conteúdos protegidos por direitos de autor nos seus próprios servidores ou repositórios.
-- **Responsabilidade**: Os utilizadores são os únicos responsáveis pela legalidade de quaisquer bibliotecas ou ficheiros que decidam gerir na sua máquina pessoal.
-- **Marcas Registadas**: Todos os nomes de jogos, imagens e marcas registadas exibidos destinam-se exclusivamente a fins de identificação, ilustração e referência editorial.
+- **Direct Download**: [`AZMEUS.exe` (GitHub Release)](https://github.com/GhostFaith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe)
+- **Live Website**: [https://azmeus.vercel.app/](https://azmeus.vercel.app/)
 
 ---
 
-## 🚀 Como Executar Localmente
+## 🛡️ Legal Notice & Compliance
 
-### Opção 1: Via Node.js
+**AZMEUS** is strictly a user-interface application (*frontend/client-side*) and local file manager.
+
+- **No Hosting**: The software does NOT host, store, mirror, distribute, or provide any game files, backups, ISO images, ROMs, or copyrighted content on its own servers or repositories.
+- **Responsibility**: Users are solely responsible for the legality of any libraries or files they choose to manage on their personal machine.
+- **Trademarks**: All game names, images, and trademarks displayed are intended solely for identification, illustration, and editorial reference purposes.
+
+---
+
+## 🚀 Running Locally
+
+### Option 1: Via Node.js
 ```bash
 node serve.js
 ```
-Aceda a `http://localhost:3000` no navegador.
+Open `http://localhost:3000` in your browser.
 
-### Opção 2: Abrir Diretamente
-Pode abrir o arquivo `index.html` em qualquer navegador web moderno.
+### Option 2: Open Directly
+You can open `index.html` directly in any modern web browser.
 
 ---
 
-## 📦 Estrutura do Repositório
+## 📦 Repository Structure
 ```
 AZMEUS-website/
-├── index.html               # Página principal do website
-├── AZMEUS-v1.0.0-alpha.exe   # Binário executável do release Alpha
-├── AZMEUS.exe               # Binário executável do release
-├── render.yaml              # Configuração estática segura para Render.com
-├── vercel.json              # Configuração para Vercel
-├── netlify.toml             # Configuração para Netlify
-├── package.json             # Configuração NPM (zero dependências externas)
-├── serve.js                 # Servidor estático HTTP autónomo
+├── index.html                # Main website page
+├── AZMEUS-v1.0.0-alpha.exe   # Alpha release executable binary
+├── AZMEUS.exe                # Release executable binary
+├── render.yaml               # Safe static configuration for Render.com
+├── vercel.json               # Vercel configuration
+├── netlify.toml              # Netlify configuration
+├── package.json              # NPM configuration (zero external dependencies)
+├── serve.js                  # Standalone HTTP static server
 ├── assets/
-│   └── images/              # Capturas de ecrã reais e logótipo oficial da aplicação
+│   └── images/               # Real screenshots and official app logo
 ├── styles/
-│   ├── main.css             # Layout principal, tipografia e tema OLED
-│   ├── components.css       # Bento grid, botões, tabelas e termos legais
-│   └── animations.css       # Animações de pulso, aura e revelação em scroll
+│   ├── main.css              # Main layout, typography, and OLED theme
+│   ├── components.css        # Bento grid, buttons, tables, and legal terms
+│   └── animations.css        # Pulse, aura, and scroll-reveal animations
 └── scripts/
-    ├── i18n.js              # Módulo bilíngue (Português / Inglês)
-    └── main.js              # Revelação em scroll, simulador e Web Audio chime
+    ├── i18n.js               # Bilingual module (Portuguese / English)
+    └── main.js               # Scroll reveal, simulator, and Web Audio chime
 ```

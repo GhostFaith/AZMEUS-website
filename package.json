@@ -16,7 +16,7 @@
     "dark-mode",
     "alpha-release"
   ],
-  "author": "Ghost-Faith",
+  "author": "GhostFaith",
   "license": "MIT",
   "dependencies": {
     "@vercel/analytics": "^2.0.1"

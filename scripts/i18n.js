@@ -163,7 +163,7 @@ const translations = {
     footerCommunity: "COMUNIDADE",
     footerLegal: "LEGAL & DMCA",
     footerDisclaimer: "O AZMEUS é um organizador desktop local de código aberto. Não hospeda, não faz espelhamento e não distribui ficheiros protegidos por direitos autorais. Todas as marcas pertencem aos seus respetivos detentores.",
-    footerRights: "Desenvolvido com excelência por Ghost-Faith. Todos os direitos reservados."
+    footerRights: "Desenvolvido com excelência por GhostFaith. Todos os direitos reservados."
   },
 
   en: {
@@ -324,6 +324,6 @@ const translations = {
     footerCommunity: "COMMUNITY",
     footerLegal: "LEGAL & DMCA",
     footerDisclaimer: "AZMEUS is an open-source desktop library organizer. It does not host, mirror, or distribute copyrighted files. All trademarks and registered names belong to their respective holders.",
-    footerRights: "Engineered with passion by Ghost-Faith. All rights reserved."
+    footerRights: "Engineered with passion by GhostFaith. All rights reserved."
   }
 };
