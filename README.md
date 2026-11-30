@@ -1,8 +1,7 @@
 # AZMEUS — Website Oficial
 
-[![Website Release](https://img.shields.io/badge/Release-v1.0.0--alpha-cyan.svg)](https://github.com/Ghost-Faith/AZMEUS-website/releases/tag/v1.0.0-alpha)
-[![Desktop App Release](https://img.shields.io/badge/Desktop%20Release-AZMEUS.exe-green.svg)](https://github.com/Ghost-Faith/AZMEUS/releases/tag/v1.0.0-alpha)
-[![GitHub Pages](https://img.shields.io/badge/Live%20Site-Online-blue.svg)](https://ghost-faith.github.io/AZMEUS-website/)
+[![Desktop App Release](https://img.shields.io/badge/Desktop%20Release-AZMEUS.exe-green.svg)](https://github.com/GhostFaith/AZMEUS/releases/tag/v1.0.0-alpha)
+[![Live Site](https://img.shields.io/badge/Live%20Site-Online-blue.svg)](https://azmeus.vercel.app/)
 
 Website oficial de apresentação do **AZMEUS** (Dark Gaming Vault & Universal Desktop Launcher), concebido para organização unificada de bibliotecas locais de jogos, suporte a recompilações estáticas de consolas e modo Big Picture a 60 FPS com comando.
 
@@ -12,9 +11,8 @@ Website oficial de apresentação do **AZMEUS** (Dark Gaming Vault & Universal D
 
 O executável desktop `AZMEUS.exe` (~24.4 MB) encontra-se disponível para download direto através dos canais de release oficiais:
 
-- **Download via AZMEUS Principal**: [`AZMEUS.exe` (GitHub Release)](https://github.com/Ghost-Faith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe)
-- **Download via AZMEUS Website**: [`AZMEUS.exe` (Website Release)](https://github.com/Ghost-Faith/AZMEUS-website/releases/download/v1.0.0-alpha/AZMEUS.exe)
-- **Página Online**: [https://ghost-faith.github.io/AZMEUS-website/](https://ghost-faith.github.io/AZMEUS-website/)
+- **Download Direto**: [`AZMEUS.exe` (GitHub Release)](https://github.com/GhostFaith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe)
+- **Página Online**: [https://azmeus.vercel.app/](https://azmeus.vercel.app/)
 
 ---
 

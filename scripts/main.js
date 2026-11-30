@@ -49,6 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const newLang = currentLang === 'pt' ? 'en' : 'pt';
       applyLanguage(newLang);
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', { name: 'language_change', data: { lang: newLang } });
+        }
+      } catch (e) {}
     });
   });
 
@@ -299,6 +304,11 @@ document.addEventListener('DOMContentLoaded', () => {
     link.addEventListener('click', (e) => {
       // If hosted locally or on Render with local asset available, test or allow seamless download
       console.log('Initiating download of AZMEUS v1.0.0-alpha...');
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', { name: 'download_alpha_clicked' });
+        }
+      } catch (err) {}
     });
   });
 });

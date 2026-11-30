@@ -36,6 +36,13 @@ const server = http.createServer((req, res) => {
     // Keep raw reqPath
   }
 
+  // Local stub for Vercel Web Analytics in development
+  if (reqPath === '/_vercel/insights/script.js') {
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=UTF-8' });
+    res.end('/* Vercel Insights local dev stub */');
+    return;
+  }
+
   // Prevent directory traversal
   const safePath = path.normalize(reqPath).replace(/^(\.\.[\/\\])+/, '');
   const filePath = path.join(__dirname, safePath);
