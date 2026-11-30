@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Color scheme to prevent flash of unstyled content -->
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Primary Meta Tags -->
+  <title>AZMEUS — Dark Gaming Vault &amp; Universal Desktop Launcher</title>
+  <meta name="title" content="AZMEUS — Dark Gaming Vault &amp; Universal Desktop Launcher">
+  <meta name="description" content="O cofre gaming desktop definitivo. Gestão unificada da tua biblioteca local de jogos, suporte nativo a recompilações de consolas, modo Big Picture a 60 FPS com comando e acompanhamento de estatísticas.">
+  <meta name="author" content="Ghost-Faith">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Ghost-Faith/AZMEUS-website">
+  <meta property="og:title" content="AZMEUS — Dark Gaming Vault (Alpha 1.0)">
+  <meta property="og:description" content="Alta performance, privacidade absoluta e organização de bibliotecas de jogos. Construído em Rust &amp; Tauri v2 com zero telemetria.">
+  <meta property="og:image" content="assets/images/desktop-showcase.jpg">
+
+  <!-- Favicon using the authentic application icon -->
+  <link rel="icon" type="image/x-icon" href="assets/images/app.ico">
+  <link rel="alternate icon" type="image/png" href="assets/images/app-icon.png">
+  <link rel="icon" type="image/png" href="assets/images/azmeus-logo.png">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. Top Announcement Bar (Alpha Release Notice)
+       ========================================================================= -->
+  <div class="top-announcement-bar" role="region" aria-label="Anúncio de Lançamento Alpha">
+    <span class="alpha-pill">
+      <span class="alpha-pulse-dot"></span>
+      <span data-i18n="alphaPill">Alpha 1.0</span>
+    </span>
+    <span class="announcement-text" data-i18n="bannerText">A primeira versão pública do AZMEUS está disponível! Versão de Acesso Antecipado Alpha 1.0 para Windows.</span>
+    <a href="https://github.com/Ghost-Faith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe" class="announcement-link download-btn-link" data-i18n="bannerLink">Baixar Alpha (.exe) &gt;</a>
+  </div>
+
+  <!-- =========================================================================
+       2. Sticky Product Subnav Bar (Authentic Cyber HUD)
+       ========================================================================= -->
+  <nav class="product-subnav" role="navigation" aria-label="Navegação do Produto">
+    <div class="container subnav-container">
+      <a href="#overview" class="subnav-brand" aria-label="AZMEUS Início">
+        <!-- Authentic application icon -->
+        <img src="assets/images/azmeus-logo.png" alt="Logótipo Oficial AZMEUS" class="subnav-app-icon" width="30" height="30">
+        <span>AZMEUS</span>
+        <span class="subnav-brand-tag">ALPHA</span>
+      </a>
+
+      <!-- Center Links -->
+      <ul class="subnav-menu">
+        <li><a href="#overview" class="subnav-link active" data-i18n="navOverview">Visão Geral</a></li>
+        <li><a href="#features" class="subnav-link" data-i18n="navFeatures">Recursos</a></li>
+        <li><a href="#bigpicture" class="subnav-link" data-i18n="navBigPicture">Big Picture</a></li>
+        <li><a href="#comparison" class="subnav-link" data-i18n="navComparison">Comparativo</a></li>
+        <li><a href="#legal" class="subnav-link" data-i18n="navLegal">Termos &amp; Legal</a></li>
+        <li><a href="#faq" class="subnav-link" data-i18n="navFaq">FAQ</a></li>
+      </ul>
+
+      <!-- Actions & Language Switcher -->
+      <div class="subnav-actions">
+        <!-- Language Switcher Pill -->
+        <button class="subnav-lang-btn lang-toggle-btn" aria-label="Alternar idioma entre Português e Inglês" title="Alternar Idioma (PT / EN)">
+          <span class="lang-indicator-pt active-lang">PT</span>
+          <span>/</span>
+          <span class="lang-indicator-en">EN</span>
+        </button>
+
+        <!-- Direct Download Button -->
+        <a href="https://github.com/Ghost-Faith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe" class="btn-apple download-btn-link" data-i18n="navDownloadBtn">Baixar Alpha</a>
+
+        <!-- Mobile Subnav Toggle -->
+        <button class="mobile-subnav-toggle" id="mobileSubnavToggle" aria-label="Abrir menu móvel" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Subnav Dropdown -->
+    <div class="mobile-subnav-dropdown" id="mobileSubnavDropdown">
+      <a href="#overview" class="mobile-nav-link" data-i18n="navOverview">Visão Geral</a>
+      <a href="#features" class="mobile-nav-link" data-i18n="navFeatures">Recursos</a>
+      <a href="#bigpicture" class="mobile-nav-link" data-i18n="navBigPicture">Big Picture</a>
+      <a href="#comparison" class="mobile-nav-link" data-i18n="navComparison">Comparativo</a>
+      <a href="#legal" class="mobile-nav-link" data-i18n="navLegal">Termos &amp; Legal</a>
+      <a href="#faq" class="mobile-nav-link" data-i18n="navFaq">FAQ</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =========================================================================
+         3. Monumental Hero Section (Real Screenshots & Authentic Branding)
+         ========================================================================= -->
+    <section id="overview" class="hero-stage">
+      <!-- Giant Background Type -->
+      <div class="hero-giant-title">AZMEUS</div>
+      <div class="hero-ambient-glow"></div>
+
+      <div class="container hero-content">
+        <!-- Alpha Release Badge -->
+        <div class="hero-alpha-banner reveal-scale">
+          <span class="hero-alpha-tag" data-i18n="heroAlphaBannerTag">PRIMEIRO RELEASE • ALPHA 1.0</span>
+          <span class="hero-alpha-text" data-i18n="heroAlphaBannerText">Versão de teste e acesso antecipado em desenvolvimento contínuo</span>
+        </div>
+
+        <!-- Headline & Editorial Copy -->
+        <h1 class="hero-headline reveal-on-scroll delay-1">
+          <span data-i18n="heroHeadlinePart1">A Tua Vault Gamer.</span><br>
+          <span class="text-gradient" data-i18n="heroHeadlinePart2">Organização Absoluta.</span>
+        </h1>
+
+        <p class="hero-description reveal-on-scroll delay-2" data-i18n="heroDescription">
+          O launcher desktop e organizador universal de alta performance para PC. Gestão centralizada da tua biblioteca de jogos, suporte nativo a recompilações de consolas, modo Big Picture a 60 FPS com comando e acompanhamento local de estatísticas.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-cta-group reveal-on-scroll delay-3">
+          <a href="https://github.com/Ghost-Faith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe" class="btn btn-primary download-btn-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="heroBtnDownload">Baixar AZMEUS Alpha (x64)</span>
+            <span class="btn-badge">v1.0.0-alpha</span>
+          </a>
+
+          <a href="https://github.com/Ghost-Faith/AZMEUS" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span data-i18n="heroBtnGithub">Ver no GitHub</span>
+          </a>
+        </div>
+
+        <!-- Alpha Release Notice Callout Card -->
+        <div class="hero-alpha-notice-card reveal-on-scroll delay-3">
+          <div class="alpha-notice-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="alpha-notice-content">
+            <h4 data-i18n="alphaNoticeTitle">Nota de Lançamento — Versão Alpha (1º Release Público)</h4>
+            <p data-i18n="alphaNoticeBody">
+              O AZMEUS encontra-se na sua fase Alpha inicial de desenvolvimento. A interface principal, a navegação em modo Big Picture e o organizador de biblioteca local já estão totalmente operacionais. Como se trata de uma versão preliminar de testes, o teu feedback é essencial para o aprimoramento contínuo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Specs Badges -->
+        <div class="hero-specs-row reveal-on-scroll delay-4">
+          <div class="hero-spec-pill">
+            <span class="hero-spec-icon">❖</span>
+            <span data-i18n="specWindows">Windows 11 &amp; 10 (64-bit)</span>
+          </div>
+          <div class="hero-spec-pill">
+            <span class="hero-spec-icon">⚡</span>
+            <span data-i18n="specCatalog">Leitor Universal de Bibliotecas</span>
+          </div>
+          <div class="hero-spec-pill">
+            <span class="hero-spec-icon">🦀</span>
+            <span data-i18n="specEngine">Rust &amp; Tauri v2 Nativo</span>
+          </div>
+          <div class="hero-spec-pill">
+            <span class="hero-spec-icon">🛡</span>
+            <span data-i18n="specPrivacy">100% Local • Zero Telemetria</span>
+          </div>
+        </div>
+
+        <!-- Real Application Screenshot Showcase -->
+        <div class="hero-mockup-wrapper reveal-scale delay-4">
+          <div class="hero-mockup-frame floating-anim">
+            <img src="assets/images/desktop-showcase.jpg" alt="Captura de ecrã real da interface desktop do AZMEUS" class="hero-mockup-img" width="1024" height="550" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. Bento Grid Features Section
+         ========================================================================= -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag" data-i18n="featuresTag">ARQUITETURA &amp; RECURSOS</span>
+          <h2 class="section-title" data-i18n="featuresTitle">Construído para organizar e jogar no PC.</h2>
+          <p class="section-subtitle" data-i18n="featuresSubtitle">
+            Uma experiência moderna e minimalista que unifica a tua biblioteca pessoal de jogos, portas de emulação e estatísticas num só cofre futurista.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Bento 1: Universal Launcher (Col 8) -->
+          <div class="bento-card bento-card-8 reveal-on-scroll">
+            <div class="bento-header">
+              <div class="bento-icon-wrap">📚</div>
+              <h3 class="bento-title" data-i18n="bento1Title">Organizador e Leitor Universal de Jogos</h3>
+              <p class="bento-desc" data-i18n="bento1Desc">
+                Interface unificada para catalogar e iniciar todos os teus jogos instalados, com deteção automática de metadados, capas em alta definição, classificação e tempos de jogo estimados.
+              </p>
+              <div class="bento-tags">
+                <span class="bento-tag" data-i18n="bento1Tag1">Gestor Local de Biblioteca</span>
+                <span class="bento-tag" data-i18n="bento1Tag2">Metadados SteamGridDB</span>
+                <span class="bento-tag" data-i18n="bento1Tag3">Filtros Avançados</span>
+              </div>
+            </div>
+            <div class="bento-visual">
+              <img src="assets/images/desktop-showcase.jpg" alt="Gestor de Jogos Desktop AZMEUS" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Bento 2: Local Playtime & Stats (Col 4) -->
+          <div class="bento-card bento-card-4 reveal-on-scroll delay-1">
+            <div class="bento-header">
+              <div class="bento-icon-wrap">⏱️</div>
+              <h3 class="bento-title" data-i18n="bento2Title">Registo Local de Tempo &amp; Conquistas</h3>
+              <p class="bento-desc" data-i18n="bento2Desc">
+                Acompanhamento preciso das tuas horas de jogo e estatísticas locais. Notificações cyber com feedback sonoro melódico ao atingir marcos no teu perfil de jogador.
+              </p>
+              <div class="bento-tags">
+                <span class="bento-tag" data-i18n="bento2Tag1">Tempo de Jogo em Tempo Real</span>
+                <span class="bento-tag" data-i18n="bento2Tag2">Progressão de Nível &amp; XP</span>
+                <span class="bento-tag" data-i18n="bento2Tag3">Chimes de Áudio Web Audio</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3: Big Picture 60 FPS (Col 12 - Wide Showcase) -->
+          <div id="bigpicture" class="bento-card bento-card-12 reveal-on-scroll">
+            <div class="bento-header">
+              <div class="bento-icon-wrap">🎮</div>
+              <h3 class="bento-title" data-i18n="bento3Title">Modo Big Picture Nativo a 60 FPS</h3>
+              <p class="bento-desc" data-i18n="bento3Desc">
+                Experiência de consola a 10 pés com navegação espacial por D-Pad, anéis de foco ciano neon, transições cinematográficas e suporte plug-and-play para comandos Xbox e DualSense.
+              </p>
+              <div class="bento-tags">
+                <span class="bento-tag" data-i18n="bento3Tag1">Navegação Espacial por Comando</span>
+                <span class="bento-tag" data-i18n="bento3Tag2">Fluidez 60 FPS na TV</span>
+                <span class="bento-tag" data-i18n="bento3Tag3">Xbox / DualSense</span>
+              </div>
+            </div>
+            <div class="bento-visual">
+              <img src="assets/images/bigpicture-showcase.jpg" alt="Modo Big Picture a 60 FPS no AZMEUS" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Bento 4: PC Recompilation (Col 6) -->
+          <div class="bento-card bento-card-6 reveal-on-scroll">
+            <div class="bento-header">
+              <div class="bento-icon-wrap">⚙️</div>
+              <h3 class="bento-title" data-i18n="bento4Title">Suporte Nativo a PC Recompilations</h3>
+              <p class="bento-desc" data-i18n="bento4Desc">
+                Integração direta com projetos modernos de recompilação estática de consolas (como Zelda: Majora's Mask PC Recomp), permitindo taxas de quadro nativas de 60/120 FPS e suporte a ecrãs ultrawide.
+              </p>
+              <div class="bento-tags">
+                <span class="bento-tag" data-i18n="bento4Tag1">Recompilações Nativas</span>
+                <span class="bento-tag" data-i18n="bento4Tag2">Suporte Ultrawide</span>
+                <span class="bento-tag" data-i18n="bento4Tag3">Zero Emulação Pesada</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 5: Zero Telemetry & Privacy (Col 6) -->
+          <div class="bento-card bento-card-6 reveal-on-scroll delay-1">
+            <div class="bento-header">
+              <div class="bento-icon-wrap">🛡️</div>
+              <h3 class="bento-title" data-i18n="bento6Title">100% Local &amp; Sem Espionagem</h3>
+              <p class="bento-desc" data-i18n="bento6Desc">
+                A aplicação não recolhe dados pessoais, não possui anúncios e não realiza rastreamento de comportamento. A tua biblioteca e as tuas informações permanecem estritamente no teu computador.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. Interactive Experience Section (Live Search & Web Audio Chime Demo)
+         ========================================================================= -->
+    <section id="interactive" style="background: #040508;">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag" data-i18n="simTag">EXPERIÊNCIA INTERATIVA</span>
+          <h2 class="section-title" data-i18n="simTitle">Testa a inteligência do AZMEUS agora mesmo.</h2>
+          <p class="section-subtitle" data-i18n="simSubtitle">
+            Experimenta como o algoritmo do catálogo encontra e deduplica jogos instantaneamente, e ouve o chime real das conquistas.
+          </p>
+        </div>
+
+        <div class="simulator-card reveal-scale">
+          <!-- Search Simulator -->
+          <div class="interactive-search-wrap">
+            <svg class="interactive-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input 
+              type="text" 
+              id="simSearchInput" 
+              class="interactive-search-input" 
+              placeholder="Escreve o nome de um jogo (ex: WipEout, Zelda, Call of Duty)..." 
+              data-i18n-placeholder="simSearchPlaceholder" 
+              aria-label="Pesquisar catálogo interativo"
+            >
+          </div>
+
+          <!-- Live Results Grid -->
+          <div class="interactive-results-list" id="simResultsContainer">
+            <!-- Populated dynamically via main.js -->
+          </div>
+
+          <!-- Web Audio Chime Box -->
+          <div class="chime-demo-box">
+            <button id="playChimeBtn" class="btn-chime">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <span data-i18n="simChimeBtn">Tocar Chime de Conquista Web Audio</span>
+            </button>
+            <div id="chimeStatusText" style="display: none; margin-top: 0.75rem; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. Technical Comparison Table
+         ========================================================================= -->
+    <section id="comparison">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag" data-i18n="compTag">COMPARATIVO</span>
+          <h2 class="section-title" data-i18n="compTitle">Porquê escolher o AZMEUS?</h2>
+          <p class="section-subtitle" data-i18n="compSubtitle">
+            Uma comparação honesta focada em desempenho e usabilidade de desktop.
+          </p>
+        </div>
+
+        <div class="table-responsive-wrapper reveal-scale">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th data-i18n="compColFeature">Recurso / Capacidade</th>
+                <th class="col-azmeus" data-i18n="compColAzmeus">AZMEUS (Alpha)</th>
+                <th data-i18n="compColSteam">Steam / Epic</th>
+                <th data-i18n="compColHydra">Hydra Launcher</th>
+                <th data-i18n="compColGog">GOG Galaxy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="compRow1Title">Arquitetura e Motor do Desktop</td>
+                <td class="col-azmeus" data-i18n="compRow1Azmeus">Rust &amp; Tauri v2 Nativo</td>
+                <td data-i18n="compRow1Steam">Chromium Embedded Framework</td>
+                <td data-i18n="compRow1Hydra">Electron / Node.js</td>
+                <td data-i18n="compRow1Gog">Chromium Embedded</td>
+              </tr>
+              <tr>
+                <td data-i18n="compRow2Title">Consumo Médio de Memória RAM</td>
+                <td class="col-azmeus" data-i18n="compRow2Azmeus">~35 MB RAM</td>
+                <td data-i18n="compRow2Steam">600 MB - 1.2 GB RAM</td>
+                <td data-i18n="compRow2Hydra">250 - 450 MB RAM</td>
+                <td data-i18n="compRow2Gog">300 - 600 MB RAM</td>
+              </tr>
+              <tr>
+                <td data-i18n="compRow3Title">Modo Big Picture a 60 FPS com Comando</td>
+                <td class="col-azmeus" data-i18n="compRow3Azmeus">Sim (Interface 10-foot dedicada)</td>
+                <td data-i18n="compRow3Steam">Sim (Modo Big Picture pesado)</td>
+                <td class="status-cross" data-i18n="compRow3Hydra">Não</td>
+                <td class="status-cross" data-i18n="compRow3Gog">Não</td>
+              </tr>
+              <tr>
+                <td data-i18n="compRow4Title">Suporte Nativo a PC Recompilations</td>
+                <td class="col-azmeus" data-i18n="compRow4Azmeus">Sim (Recomp Launcher integrado)</td>
+                <td class="status-cross" data-i18n="compRow4Steam">Não</td>
+                <td class="status-cross" data-i18n="compRow4Hydra">Não</td>
+                <td class="status-cross" data-i18n="compRow4Gog">Não</td>
+              </tr>
+              <tr>
+                <td data-i18n="compRow5Title">Telemetria &amp; Rastreamento em Segundo Plano</td>
+                <td class="col-azmeus" data-i18n="compRow5Azmeus">Zero (100% Local e Privado)</td>
+                <td data-i18n="compRow5Steam">Telemetria ativa da plataforma</td>
+                <td data-i18n="compRow5Hydra">Métricas de uso</td>
+                <td data-i18n="compRow5Gog">Telemetria analítica</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         7. Legal Terms & Safe Harbor Compliance Shield (Proteção Jurídica Total)
+         ========================================================================= -->
+    <section id="legal" style="background: #020306; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag" data-i18n="legalTag">AVISO LEGAL &amp; ISENÇÃO DE RESPONSABILIDADE</span>
+          <h2 class="section-title" data-i18n="legalTitle">Termos Legais e Isenção de Responsabilidade</h2>
+          <p class="section-subtitle" data-i18n="legalSubtitle">
+            O AZMEUS é um software de código aberto concebido estritamente para gestão pessoal de bibliotecas e leitura de metadados.
+          </p>
+        </div>
+
+        <div class="bento-grid" style="gap: 1.25rem;">
+          <!-- Legal Card 1 -->
+          <div class="bento-card bento-card-6 reveal-on-scroll" style="background: #080b12; border-left: 3px solid var(--accent-cyan);">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: var(--accent-cyan);" data-i18n="legalCard1Title">1. Natureza do Software (Apenas Cliente/Leitor)</h3>
+            <p style="font-size: 0.88rem; color: #9ca3af; line-height: 1.65;" data-i18n="legalCard1Text">
+              O AZMEUS é estritamente uma aplicação de interface do utilizador (frontend/client-side) e gestor de ficheiros locais. A aplicação NÃO armazena, NÃO hospeda, NÃO distribui, NÃO envia e NÃO fornece acesso a quaisquer ficheiros de jogos, cópias de segurança, imagens ISO, ROMs ou conteúdos protegidos por direitos de autor nos seus próprios servidores ou repositórios.
+            </p>
+          </div>
+
+          <!-- Legal Card 2 -->
+          <div class="bento-card bento-card-6 reveal-on-scroll delay-1" style="background: #080b12; border-left: 3px solid #10b981;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: #10b981;" data-i18n="legalCard2Title">2. Responsabilidade Exclusiva do Utilizador</h3>
+            <p style="font-size: 0.88rem; color: #9ca3af; line-height: 1.65;" data-i18n="legalCard2Text">
+              Os utilizadores são os únicos e exclusivos responsáveis pela legalidade de quaisquer jogos, ficheiros, fontes de informação ou bibliotecas locais que decidam gerir ou vincular através da aplicação. O autor e os colaboradores do AZMEUS não aprovam, não incentivam e não apoiam a violação de direitos de propriedade intelectual.
+            </p>
+          </div>
+
+          <!-- Legal Card 3 -->
+          <div class="bento-card bento-card-6 reveal-on-scroll" style="background: #080b12; border-left: 3px solid #f59e0b;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: #f59e0b;" data-i18n="legalCard3Title">3. Marcas Registadas &amp; Direitos de Autor</h3>
+            <p style="font-size: 0.88rem; color: #9ca3af; line-height: 1.65;" data-i18n="legalCard3Text">
+              Todos os nomes de jogos, logótipos, marcas comerciais, capturas de ecrã e imagens exibidos neste website ou no software destinam-se exclusivamente a fins ilustrativos, de identificação e referência editorial. Todos os direitos pertencem aos seus respetivos titulares e estúdios.
+            </p>
+          </div>
+
+          <!-- Legal Card 4 -->
+          <div class="bento-card bento-card-6 reveal-on-scroll delay-1" style="background: #080b12; border-left: 3px solid #8b5cf6;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 0.75rem; color: #8b5cf6;" data-i18n="legalCard4Title">4. Notificação DMCA &amp; Conformidade</h3>
+            <p style="font-size: 0.88rem; color: #9ca3af; line-height: 1.65;" data-i18n="legalCard4Text">
+              Uma vez que o desenvolvedor do AZMEUS não opera servidores de armazenamento nem distribui ficheiros protegidos, qualquer questão relativa a conteúdos alojados por terceiros deve ser endereçada diretamente aos respetivos anfitriões na web.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         8. Frequently Asked Questions (FAQ)
+         ========================================================================= -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-tag" data-i18n="faqTag">DÚVIDAS FREQUENTES</span>
+          <h2 class="section-title" data-i18n="faqTitle">Perguntas Frequentes</h2>
+          <p class="section-subtitle" data-i18n="faqSubtitle">
+            Tudo o que precisas de saber sobre a aplicação e a sua utilização.
+          </p>
+        </div>
+
+        <div class="faq-grid reveal-on-scroll">
+          <!-- FAQ 1 -->
+          <div class="faq-item is-open">
+            <button class="faq-question">
+              <span data-i18n="faqQ1">O que é o AZMEUS?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faqA1">
+                O AZMEUS é um launcher desktop e gestor de bibliotecas de jogos de alta performance para Windows. O seu objetivo é proporcionar uma interface futurista, escura e ultra leve para organizar, iniciar e acompanhar jogos de PC e portes de recompilação num só local.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-i18n="faqQ2">O AZMEUS hospeda ou distribui jogos?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faqA2">
+                Não, absolutamente não. O AZMEUS funciona como um leitor e organizador local (semelhante ao Playnite ou ao Kodi). Não hospeda, não possui servidores de ficheiros e não fornece downloads de jogos próprios.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-i18n="faqQ3">O que significa ser uma versão 'Alpha'?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faqA3">
+                Significa que este é o primeiro release oficial público do AZMEUS para testes da comunidade. As funcionalidades principais (gestor de biblioteca, modo Big Picture, metadados visuais e temporizador de jogo) estão ativas e funcionais, mas melhorias de desempenho e novas opções de personalização continuarão a ser lançadas regularmente.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-i18n="faqQ4">O AZMEUS é gratuito e de código aberto?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faqA4">
+                Sim! O projeto é 100% gratuito e focado na privacidade dos jogadores de PC.
+              </p>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button class="faq-question">
+              <span data-i18n="faqQ5">Quais são os requisitos mínimos de sistema?</span>
+              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-answer">
+              <p data-i18n="faqA5">
+                Windows 10 ou Windows 11 (64-bit), Microsoft Edge WebView2 Runtime (pré-instalado no Windows moderno), processador Dual-Core de 64-bit e 4 GB de memória RAM.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       9. High-Tech Cyber Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#overview" class="subnav-brand" style="margin-bottom: 0.5rem;">
+            <img src="assets/images/azmeus-logo.png" alt="AZMEUS" width="28" height="28">
+            <span>AZMEUS</span>
+          </a>
+          <p data-i18n="footerDesc">O cofre gaming definitivo e launcher desktop de alta performance para organização de bibliotecas de PC.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerProduct">PRODUTO</h4>
+          <ul class="footer-links">
+            <li><a href="#overview" data-i18n="navOverview">Visão Geral</a></li>
+            <li><a href="#features" data-i18n="navFeatures">Recursos</a></li>
+            <li><a href="#bigpicture" data-i18n="navBigPicture">Big Picture</a></li>
+            <li><a href="#comparison" data-i18n="navComparison">Comparativo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerCommunity">COMUNIDADE</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/Ghost-Faith/AZMEUS-website" target="_blank" rel="noopener noreferrer">Website GitHub</a></li>
+            <li><a href="https://github.com/Ghost-Faith/AZMEUS/releases" target="_blank" rel="noopener noreferrer">Releases &amp; Tags</a></li>
+            <li><a href="https://github.com/Ghost-Faith/AZMEUS/issues" target="_blank" rel="noopener noreferrer">Reportar Problemas (Issues)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footerLegal">LEGAL &amp; DMCA</h4>
+          <ul class="footer-links">
+            <li><a href="#legal" data-i18n="navLegal">Termos &amp; DMCA</a></li>
+            <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+            <li><a href="https://github.com/Ghost-Faith/AZMEUS-website" target="_blank" rel="noopener noreferrer">Licença MIT</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <span data-i18n="footerRights">Desenvolvido com excelência por Ghost-Faith. Todos os direitos reservados.</span>
+          <div class="footer-legal-notice" data-i18n="footerDisclaimer">
+            O AZMEUS é um organizador desktop local de código aberto. Não hospeda, não faz espelhamento e não distribui ficheiros protegidos por direitos autorais. Todas as marcas pertencem aos seus respetivos detentores.
+          </div>
+        </div>
+        <div>
+          <span class="subnav-brand-tag">v1.0.0-ALPHA</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+/* ==========================================================================
+   AZMEUS — Animations & Keyframes (animations.css)
+   ========================================================================== */
+
+/* 1. Pulse dot animation for Alpha status indicator */
+@keyframes pulse-dot {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0.7);
+  }
+  70% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 8px rgba(0, 240, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(0, 240, 255, 0);
+  }
+}
+
+/* 2. Cyber Aura subtle breathing */
+@keyframes cyber-aura-glow {
+  0% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.22;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  100% {
+    opacity: 0.12;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.hero-ambient-glow {
+  animation: cyber-aura-glow 6s infinite ease-in-out;
+}
+
+/* 3. Floating 3D mockups */
+@keyframes float-subtle {
+  0% {
+    transform: translateY(0px) rotateX(4deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(2.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotateX(4deg);
+  }
+}
+
+.floating-anim {
+  animation: float-subtle 5s infinite ease-in-out;
+}
+
+/* 4. Scroll Reveal Transitions */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed,
+.reveal-scale.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger Delays */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.3s; }
+.delay-4 { transition-delay: 0.4s; }
+
+/* 5. Neon Border Flash */
+@keyframes border-flash {
+  0% { border-color: rgba(0, 240, 255, 0.2); }
+  50% { border-color: rgba(0, 240, 255, 0.8); }
+  100% { border-color: rgba(0, 240, 255, 0.2); }
+}
+
+.flash-border {
+  animation: border-flash 3s infinite ease-in-out;
+}
