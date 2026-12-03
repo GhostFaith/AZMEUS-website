@@ -300,7 +300,50 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // 8. Smart Download Handler & GitHub Latest Release Sync
   // =========================================================================
-  let currentReleaseVersion = 'v1.0.0-alpha';
+  let currentReleaseVersion = 'v1.1.0-alpha';
+
+  function applyReleaseData(version, downloadUrl) {
+    if (!version) return;
+    currentReleaseVersion = version;
+
+    if (downloadUrl) {
+      document.querySelectorAll('.download-btn-link').forEach(link => {
+        link.setAttribute('href', downloadUrl);
+      });
+    }
+
+    document.querySelectorAll('.btn-badge').forEach(badge => {
+      badge.textContent = currentReleaseVersion;
+    });
+
+    const footerTag = document.querySelector('.footer-bottom .subnav-brand-tag');
+    if (footerTag) {
+      footerTag.textContent = currentReleaseVersion.toUpperCase();
+    }
+
+    const alphaPill = document.querySelector('[data-i18n="alphaPill"]');
+    if (alphaPill) {
+      alphaPill.textContent = currentReleaseVersion;
+    }
+
+    const heroTag = document.querySelector('[data-i18n="heroAlphaBannerTag"]');
+    if (heroTag) {
+      heroTag.textContent = heroTag.textContent.replace(/ALPHA\s*1\.0|V\d+\.\d+\.\d+(-[A-Z0-9]+)?/i, currentReleaseVersion.toUpperCase());
+    }
+
+    const bannerText = document.querySelector('[data-i18n="bannerText"]');
+    if (bannerText) {
+      bannerText.textContent = bannerText.textContent.replace(/Alpha\s*1\.0|v\d+\.\d+\.\d+(-[a-z0-9]+)?/i, currentReleaseVersion);
+    }
+  }
+
+  // Apply cached release immediately to prevent version flash on refresh
+  try {
+    const cached = JSON.parse(localStorage.getItem('azmeus_latest_release') || 'null');
+    if (cached && cached.version) {
+      applyReleaseData(cached.version, cached.downloadUrl);
+    }
+  } catch (err) {}
 
   async function syncLatestGitHubRelease() {
     const repo = 'GhostFaith/AZMEUS';
@@ -319,46 +362,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (!release || !release.tag_name) return;
 
-      currentReleaseVersion = release.tag_name;
-
-      // Find .exe asset, or fall back to release page
       const exeAsset = Array.isArray(release.assets)
         ? release.assets.find(a => a.name && a.name.toLowerCase().endsWith('.exe'))
         : null;
       const downloadUrl = exeAsset ? exeAsset.browser_download_url : release.html_url;
 
-      if (downloadUrl) {
-        document.querySelectorAll('.download-btn-link').forEach(link => {
-          link.setAttribute('href', downloadUrl);
-        });
-      }
+      applyReleaseData(release.tag_name, downloadUrl);
 
-      document.querySelectorAll('.btn-badge').forEach(badge => {
-        badge.textContent = currentReleaseVersion;
-      });
-
-      const footerTag = document.querySelector('.footer-bottom .subnav-brand-tag');
-      if (footerTag) {
-        footerTag.textContent = currentReleaseVersion.toUpperCase();
-      }
-
-      // Update i18n version texts (top bar pill, banner text, hero tag)
-      const alphaPill = document.querySelector('[data-i18n="alphaPill"]');
-      if (alphaPill) {
-        alphaPill.textContent = currentReleaseVersion;
-      }
-
-      const heroTag = document.querySelector('[data-i18n="heroAlphaBannerTag"]');
-      if (heroTag) {
-        heroTag.textContent = heroTag.textContent.replace(/ALPHA\s*1\.0/i, currentReleaseVersion.toUpperCase());
-      }
-
-      const bannerText = document.querySelector('[data-i18n="bannerText"]');
-      if (bannerText) {
-        bannerText.textContent = bannerText.textContent.replace(/Alpha\s*1\.0/i, currentReleaseVersion);
-      }
+      try {
+        localStorage.setItem('azmeus_latest_release', JSON.stringify({
+          version: release.tag_name,
+          downloadUrl
+        }));
+      } catch (err) {}
     } catch (err) {
-      // Keep static fallback URLs and version text if offline or rate-limited
+      // Keep cached/static fallback URLs and version text if offline or rate-limited
     }
   }
 
