@@ -298,12 +298,60 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 8. Smart Download Handler & Fallback
+  // 8. Smart Download Handler & GitHub Latest Release Sync
   // =========================================================================
+  let currentReleaseVersion = 'v1.0.0-alpha';
+
+  async function syncLatestGitHubRelease() {
+    const repo = 'Ghost-Faith/AZMEUS';
+    try {
+      let res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
+      let release = res.ok ? await res.json() : null;
+
+      // Fallback to /releases if /latest returns 404 (e.g. when only pre-releases exist)
+      if (!release) {
+        res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`);
+        if (res.ok) {
+          const list = await res.json();
+          release = Array.isArray(list) && list.length > 0 ? list[0] : null;
+        }
+      }
+
+      if (!release || !release.tag_name) return;
+
+      currentReleaseVersion = release.tag_name;
+
+      // Find .exe asset, or fall back to release page
+      const exeAsset = Array.isArray(release.assets)
+        ? release.assets.find(a => a.name && a.name.toLowerCase().endsWith('.exe'))
+        : null;
+      const downloadUrl = exeAsset ? exeAsset.browser_download_url : release.html_url;
+
+      if (downloadUrl) {
+        document.querySelectorAll('.download-btn-link').forEach(link => {
+          link.setAttribute('href', downloadUrl);
+        });
+      }
+
+      document.querySelectorAll('.btn-badge').forEach(badge => {
+        badge.textContent = currentReleaseVersion;
+      });
+
+      const footerTag = document.querySelector('.footer-bottom .subnav-brand-tag');
+      if (footerTag) {
+        footerTag.textContent = currentReleaseVersion.toUpperCase();
+      }
+    } catch (err) {
+      // Keep static fallback URLs and version text if offline or rate-limited
+    }
+  }
+
+  syncLatestGitHubRelease();
+
   document.querySelectorAll('.download-btn-link').forEach(link => {
     link.addEventListener('click', (e) => {
       // If hosted locally or on Render with local asset available, test or allow seamless download
-      console.log('Initiating download of AZMEUS v1.0.0-alpha...');
+      console.log(`Initiating download of AZMEUS ${currentReleaseVersion}...`);
       try {
         if (typeof window.va === 'function') {
           window.va('event', { name: 'download_alpha_clicked' });
