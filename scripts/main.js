@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentReleaseVersion = 'v1.0.0-alpha';
 
   async function syncLatestGitHubRelease() {
-    const repo = 'Ghost-Faith/AZMEUS';
+    const repo = 'GhostFaith/AZMEUS';
     try {
       let res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
       let release = res.ok ? await res.json() : null;
