@@ -341,6 +341,22 @@ document.addEventListener('DOMContentLoaded', () => {
       if (footerTag) {
         footerTag.textContent = currentReleaseVersion.toUpperCase();
       }
+
+      // Update i18n version texts (top bar pill, banner text, hero tag)
+      const alphaPill = document.querySelector('[data-i18n="alphaPill"]');
+      if (alphaPill) {
+        alphaPill.textContent = currentReleaseVersion;
+      }
+
+      const heroTag = document.querySelector('[data-i18n="heroAlphaBannerTag"]');
+      if (heroTag) {
+        heroTag.textContent = heroTag.textContent.replace(/ALPHA\s*1\.0/i, currentReleaseVersion.toUpperCase());
+      }
+
+      const bannerText = document.querySelector('[data-i18n="bannerText"]');
+      if (bannerText) {
+        bannerText.textContent = bannerText.textContent.replace(/Alpha\s*1\.0/i, currentReleaseVersion);
+      }
     } catch (err) {
       // Keep static fallback URLs and version text if offline or rate-limited
     }
