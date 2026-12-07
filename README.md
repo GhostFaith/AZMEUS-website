@@ -1,18 +1,25 @@
+<p align="center">
+  <img src="assets/images/app-icon.png" width="128" alt="AZMEUS Logo" />
+</p>
+
 # AZMEUS — Official Website
 
-[![Desktop App Release](https://img.shields.io/badge/Desktop%20Release-AZMEUS.exe-green.svg)](https://github.com/GhostFaith/AZMEUS/releases/tag/v1.0.0-alpha)
+[![Desktop App Release](https://img.shields.io/badge/Desktop%20Release-Setup%20Installer-green.svg)](https://github.com/GhostFaith/AZMEUS/releases/latest)
 [![Live Site](https://img.shields.io/badge/Live%20Site-Online-blue.svg)](https://azmeus.vercel.app/)
 
 Official presentation website for **AZMEUS** (Dark Gaming Vault & Universal Desktop Launcher), designed for unified organization of local game libraries, static console recompilation support, and 60 FPS Big Picture mode with controller support.
 
 ---
 
-## 📥 Official Release Downloads (v1.0.0-alpha)
+## 📥 Official Release Downloads
 
-The desktop executable `AZMEUS.exe` (~24.4 MB) is available for direct download through the official release channels:
+Download the latest **Setup Installer** from the [GitHub Releases](https://github.com/GhostFaith/AZMEUS/releases/latest) page:
 
-- **Direct Download**: [`AZMEUS.exe` (GitHub Release)](https://github.com/GhostFaith/AZMEUS/releases/download/v1.0.0-alpha/AZMEUS.exe)
+- **Setup Installer**: [`AZMEUS Setup` (GitHub Releases)](https://github.com/GhostFaith/AZMEUS/releases/latest)
 - **Live Website**: [https://azmeus.vercel.app/](https://azmeus.vercel.app/)
+
+> [!NOTE]
+> Always use the **Setup Installer** (e.g., `AZMEUS_x.x.x_x64-setup.exe`) rather than a standalone `.exe`, as the installer bundles/ensures the required **Microsoft Edge WebView2** runtime (`WebView2Loader.dll`) needed for AZMEUS to launch.
 
 ---
 
