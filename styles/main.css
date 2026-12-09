@@ -631,8 +631,15 @@ button {
 }
 
 @media (max-width: 600px) {
+  .container {
+    padding-inline: 1.15rem;
+  }
+  .subnav-brand-tag,
+  .subnav-actions .btn-primary {
+    display: none;
+  }
   .hero-stage {
-    padding-top: 2.5rem;
+    padding-top: 2.25rem;
     padding-bottom: 3rem;
   }
   .hero-actions {
